@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Uranus - Solar System</title>
+
+    <style>
+        /* Sets the background color and font to a specific style I want for this webpage */
+        body {
+            background-color: #10252d;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* Styles the navigation bar to the same color style at the top */
+        nav {
+            background-color: #1e4650;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Changes the color while also mantaining spacing of the navigation links */
+        nav a {
+            color: #c5f4f1;
+            margin: 8px;
+            text-decoration: none;
+        }
+
+        /* Changes the navigation links to white when the mouse hovers over them like a proper website */
+        nav a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Makes sure the main heading is centered */
+        h1 {
+            color: #8cdee4;
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* Styles the smaller section headings too */
+        h2 {
+            color: #c5f4f1;
+            text-align: center;
+        }
+
+        /* Centers the introduction paragraph */
+        p {
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Styles the interesting facts */
+        ul {
+            background-color: #1e4650;
+            padding: 30px 30px 30px 50px;
+            margin: 20px auto;
+            max-width: 850px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        /* Styles the borders of the pictures */
+        img {
+            width: 300px;
+            max-width: 90%;
+            height: auto;
+            margin: 10px;
+            border: 3px solid #5bb5c2;
+            border-radius: 12px;
+        }
+
+        /* Centers the pictures */
+        .pictures {
+            text-align: center;
+        }
+
+        /* Styles the Calculate button to match the theme of the website */
+        button {
+            background-color: #8cdee4;
+            color: #10252d;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px 40px;
+        }
+
+        /* Changes the Calculate button color when hovered over */
+        button:hover {
+            background-color: #c5f4f1;
+        }
+
+        /* Centers the calculator javascript section */
+        .activity {
+            text-align: center;
+        }
+
+        /* Styles the weight input box */
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation bar with linls to all 10 pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Sun.html">Sun</a>
+        <a href="Moon.html">Moon</a>
+        <a href="Earth.html">Earth</a>
+        <a href="Mercury.html">Mercury</a>
+        <a href="Venus.html">Venus</a>
+        <a href="Mars.html">Mars</a>
+        <a href="Jupiter.html">Jupiter</a>
+        <a href="Saturn.html">Saturn</a>
+        <a href="Uranus.html">Uranus</a>
+    </nav>
+
+    <!-- Heading and small introduction to Uranus -->
+    <h1>Uranus - The Sideways Planet</h1>
+
+    <p>Uranus is the seventh planet from the Sun. This ice giant looks blue-green because methane in its atmosphere absorbs red light.</p>
+
+    <!-- List of five interesting facts about Uranus -->
+    <h2>Five Interesting Facts About Uranus</h2>
+
+    <ul>
+        <li>Uranus rotates on its side, with an axial tilt of about 98 degrees.</li>
+
+        <li>Uranus takes about 84 Earth years to complete one orbit around the Sun.</li>
+
+        <li>Uranus has faint rings that are much harder to see than Saturn's.</li>
+
+        <li>Uranus is an ice giant with an atmosphere containing hydrogen, helium, and methane.</li>
+
+        <li>The atmosphere of Uranus can reach temperatures near -224 degrees Celsius in its coldest regions.</li>
+    </ul>
+
+    <!-- Two pictures of Uranus -->
+    <h2>Pictures of Uranus</h2>
+
+    <div class="pictures">
+        <img src="https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia18/pia18182/PIA18182.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg"
+             alt="Uranus viewed from space">
+
+        <img src="https://images-assets.nasa.gov/image/PIA00370/PIA00370~orig.jpg?w=700&h=700&fit=clip&crop=faces%2Cfocalpoint"
+             alt="Second image of Uranus">
+    </div>
+
+    <!-- Javascript gravity calculator -->
+    <h2>How Much Would You Weigh on Uranus?</h2>
+
+    <p>Uranus has about 89% of Earth's gravity at its reference atmospheric level. Enter an Earth weight to calculate the approximate equivalent on Uranus.</p>
+
+    <div class="activity">
+
+        <!-- Input area for Earth weight -->
+        <label for="earthWeight">
+            Weight on Earth (lbs):
+        </label>
+
+        <input id="earthWeight"
+               type="number"
+               min="0"
+               step="any">
+
+        <!-- Calculation button -->
+        <button onclick="calculateWeight()">
+            Calculate Weight
+        </button>
+
+        <!-- Displays the calculated result -->
+        <p id="weightResult" aria-live="polite"></p>
+
+    </div>
+
+    <script>
+        // Calculates weight using Uranus's gravity
+        function calculateWeight() {
+
+            // Gets the Earth weight entered in the input box
+            var earthWeight =
+                document.getElementById("earthWeight").value;
+
+            // Finds where the result will be displayed
+            var result =
+                document.getElementById("weightResult");
+
+            // Checks whether the input is valid
+            if (earthWeight == "" ||
+                Number(earthWeight) <= 0 ||
+                !isFinite(Number(earthWeight))) {
+
+                // Displays an error message if weight is invalid
+                result.innerHTML =
+                    "Please enter a valid weight greater than zero.";
+            }
+            else {
+
+                // Multiplies Earth weight by Uranus's gravity ratio
+                var uranusWeight = Number(earthWeight) * 0.89;
+
+                // Displays the result rounded to one decimal
+                result.innerHTML =
+                    "On Uranus, you would weigh about " +
+                    uranusWeight.toFixed(1) + " lbs!";
+            }
+        }
+    </script>
+
+</body>
+</html>

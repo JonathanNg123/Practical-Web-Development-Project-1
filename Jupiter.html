@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Jupiter - Solar System</title>
+
+    <style>
+        /* Sets the background color and font to a specific style I want for this webpage */
+        body {
+            background-color: #101924;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* Styles the navigation bar to the same color style at the top */
+        nav {
+            background-color: #23384a;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Changes the color while also mantaining spacing of the navigation links */
+        nav a {
+            color: #fbe0b7;
+            margin: 8px;
+            text-decoration: none;
+        }
+
+        /* Changes the navigation links to white when the mouse hovers over them like a proper website */
+        nav a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Makes sure the main heading is centered */
+        h1 {
+            color: #f4ba83;
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* Styles the smaller section headings too */
+        h2 {
+            color: #fbe0b7;
+            text-align: center;
+        }
+
+        /* Centers the introduction paragraph */
+        p {
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Styles the interesting facts */
+        ul {
+            background-color: #23384a;
+            padding: 30px 30px 30px 50px;
+            margin: 20px auto;
+            max-width: 850px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        /* Styles the borders of the pictures */
+        img {
+            width: 300px;
+            max-width: 90%;
+            height: auto;
+            margin: 10px;
+            border: 3px solid #bc855d;
+            border-radius: 12px;
+        }
+
+        /* Centers the pictures */
+        .pictures {
+            text-align: center;
+        }
+
+        /* Styles the quiz buttons to match the theme of the website */
+        button {
+            background-color: #f4ba83;
+            color: #101924;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px 40px;
+        }
+
+        /* Changes the quiz answer button color when hovered over */
+        button:hover {
+            background-color: #fbe0b7;
+        }
+
+        /* Centers the quiz javascript section */
+        .activity {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation bar with links to all 10 pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Sun.html">Sun</a>
+        <a href="Moon.html">Moon</a>
+        <a href="Earth.html">Earth</a>
+        <a href="Mercury.html">Mercury</a>
+        <a href="Venus.html">Venus</a>
+        <a href="Mars.html">Mars</a>
+        <a href="Jupiter.html">Jupiter</a>
+        <a href="Saturn.html">Saturn</a>
+        <a href="Uranus.html">Uranus</a>
+    </nav>
+
+    <!-- Heading and small introduction to Jupiter -->
+    <h1>Jupiter - The Giant Planet</h1>
+
+    <p>Jupiter is the fifth planet from the Sun and the largest planet in our solar system. It is a gas giant with colorful cloud bands.</p>
+
+    <!-- List of five interesting facts about Jupiter -->
+    <h2>Five Interesting Facts About Jupiter</h2>
+
+    <ul>
+        <li>More than 1,300 Earths could fit inside its volume.</li>
+
+        <li>Because Jupiter is a gas giant made mostly of hydrogen and helium, it does not have a hard ground. Thus, a spacecraft would not be able to land on it.</li>
+
+        <li>Jupiter has the fastest rotation in the solar system, completing one full spin on its axis in about 9.9 to 10 hours.</li>
+
+        <li>Jupiter has over 90 confirmed moons, including Ganymede, which is the largest moon in the entire solar system and is even bigger than the planet Mercury.</li>
+
+        <li>Jupiter possesses the strongest magnetic field of any planet in the solar system. It is nearly 20,000 times stronger than Earth's; which creates intense radiation belts and brilliant auroras at its poles.</li>
+    </ul>
+
+    <!-- Two pictures of Jupiter -->
+    <h2>Pictures of Jupiter</h2>
+
+    <div class="pictures">
+        <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00343/jpeg/PIA00343.jpg?w=840&h=840&fit=clip"
+             alt="Jupiter viewed from space">
+
+        <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/internal_resources/4204/Jupiter_against_black_background_of_space.jpeg?w=2260&h=2260&fit=clip"
+             alt="Second image of Jupiter">
+    </div>
+
+    <!-- Javascript quiz about Jupiter -->
+    <h2>Jupiter Quiz</h2>
+
+    <p>What is the name of Jupiter's famous giant storm?</p>
+
+    <div class="activity">
+
+        <!-- Each button will send a different answer -->
+        <button onclick="checkAnswer('A')">
+            A. The Great Red Spot
+        </button>
+
+        <button onclick="checkAnswer('B')">
+            B. Olympus Mons
+        </button>
+
+        <button onclick="checkAnswer('C')">
+            C. The Milky Way
+        </button>
+
+        <!-- Displays whether the answer is correct -->
+        <p id="quizResult"></p>
+
+    </div>
+
+<script>
+    // Checks the answer selected by the viewer
+    function checkAnswer(answer) {
+
+        // Finds the paragraph for displaying feedback
+        var result = document.getElementById("quizResult");
+
+        // Checks if the correct answer was selected
+        if (answer == "A") {
+
+            // Displays a correct answer message
+            result.innerHTML =
+                "Correct! The Great Red Spot is a giant storm on Jupiter.";
+        }
+        else {
+
+            // Displays a message for incorrect answers and lets the viewer try again
+            result.innerHTML = "Not quite. Try again!";
+        }
+    }
+</script>
+
+</body>
+</html>

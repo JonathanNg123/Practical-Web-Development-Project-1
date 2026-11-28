@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mars - Solar System</title>
+
+    <style>
+        /* Sets the background color and font to a specific style I want for this webpage */
+        body {
+            background-color: #1c1414;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* Styles the navigation bar to the same color style at the top */
+        nav {
+            background-color: #3d2522;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Changes the color while also mantaining spacing of the navigation links */
+        nav a {
+            color: #ffb18a;
+            margin: 8px;
+            text-decoration: none;
+        }
+
+        /* Changes the navigation links to white when the mouse hovers over them like a proper website */
+        nav a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Makes sure the main heading is centered */
+        h1 {
+            color: #e8794e;
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* Styles the smaller section headings too */
+        h2 {
+            color: #ffb18a;
+            text-align: center;
+        }
+
+        /* Centers the introduction paragraph */
+        p {
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Styles the interesting facts */
+        ul {
+            background-color: #3d2522;
+            padding: 30px 30px 30px 50px;
+            margin: 20px auto;
+            max-width: 850px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        /* Styles the borders of the pictures */
+        img {
+            width: 300px;
+            max-width: 90%;
+            height: auto;
+            margin: 10px;
+            border: 3px solid #c76543;
+            border-radius: 12px;
+        }
+
+        /* Centers the pictures */
+        .pictures {
+            text-align: center;
+        }
+
+        /* Styles the Read more interactive button */
+        button {
+            background-color: #e8794e;
+            color: #1c1414;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 40px;
+        }
+
+        /* Changes the Read more button color when hovered over */
+        button:hover {
+            background-color: #ffb18a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation bar with links to all 10 pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Sun.html">Sun</a>
+        <a href="Moon.html">Moon</a>
+        <a href="Earth.html">Earth</a>
+        <a href="Mercury.html">Mercury</a>
+        <a href="Venus.html">Venus</a>
+        <a href="Mars.html">Mars</a>
+        <a href="Jupiter.html">Jupiter</a>
+        <a href="Saturn.html">Saturn</a>
+        <a href="Uranus.html">Uranus</a>
+    </nav>
+
+    <!-- Heading and small introduction to Mars -->
+    <h1>Mars - The Red Planet</h1>
+
+    <p>Mars is the fourth planet from the Sun. It is known as the Red Planet because of the minerals found on its surface.</p>
+
+    <!-- List of five interesting facts about Mars -->
+    <h2>Five Interesting Facts About Mars</h2>
+
+    <ul>
+        <li>On Mars is the Olympus Mons. This is the largest known volcano in the solar system. It is about 22 kilometers tall which is nearly three times the height of Mount Everest.</li>
+
+        <li>Mars has two small "moons" named Phobos and Deimos. Scientists believe they may be captured asteroids.</li>
+
+        <li>Mars has about 38% of Earth's surface gravity. This means a 100 pound object on Earth would weigh around 38 pounds on Mars.</li>
+
+        <li>Mars experiences massive dust storms that can grow large enough to cover the entire planet and last for months at a time.</li>
+
+        <li>Mars has permanent ice caps at both poles made of water ice topped with dry ice.</li>
+    </ul>
+
+    <!-- Two pictures showing Mars -->
+    <h2>Pictures of Mars</h2>
+
+    <div class="pictures">
+        <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00407/PIA00407.jpg?w=2048&h=2048&fit=clip&crop=faces%2Cfocalpoint"
+             alt="Mars viewed from space">
+
+        <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000019/GSFC_20171208_Archive_e000019~large.jpg"
+             alt="Second image of Mars">
+    </div>
+
+    <!-- Read more section about Mars -->
+    <h2>Exploring Mars</h2>
+
+    <p>NASA has sent several robotic rovers to Mars to study its surface and learn more about the planet.</p>
+
+    <!-- This paragraph will be shown once the Read More button is clicked -->
+    <p id="moreInfo" style="display: none;">
+        Two well-known Mars rovers are Curiosity and Perseverance. These rovers explore the planet, take photographs, and study rocks and soil. Scientists use the information they collect to better understand Mars and investigate whether it may have supported life in the past.
+    </p>
+
+    <!-- Button to show or hide the extra paragraph -->
+    <div class="pictures">
+        <button id="readButton" onclick="readMore()">Read More</button>
+    </div>
+
+<script>
+    // Function that is used to determine if the extra Mars information should be showed
+    function readMore() {
+
+        // Using their IDs from before, finds the paragraph or button
+        var info = document.getElementById("moreInfo");
+        var button = document.getElementById("readButton");
+
+        // Checks whether the paragraph is hidden
+        if (info.style.display == "none") {
+
+            // Shows the paragraph
+            info.style.display = "block";
+
+            // Changes the button text if button is clicked
+            button.innerHTML = "Read Less";
+        }
+        else {
+
+            // Hides the paragraph
+            info.style.display = "none";
+
+            // Changes the button text back once it is clicked again
+            button.innerHTML = "Read More";
+        }
+    }
+</script>
+
+</body>
+</html>

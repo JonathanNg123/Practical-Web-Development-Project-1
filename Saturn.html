@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Saturn - Solar System</title>
+
+    <style>
+        /* Sets the background color and font to a specific style I want for this webpage */
+        body {
+            background-color: #181823;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* Styles the navigation bar to the same color style at the top */
+        nav {
+            background-color: #343044;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Changes the color while also mantaining spacing of the navigation links */
+        nav a {
+            color: #fff0cb;
+            margin: 8px;
+            text-decoration: none;
+        }
+
+        /* Changes the navigation links to white when the mouse hovers over them like a proper website */
+        nav a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Makes sure the main heading is centered */
+        h1 {
+            color: #e8d3a0;
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* Styles the smaller section headings too */
+        h2 {
+            color: #fff0cb;
+            text-align: center;
+        }
+
+        /* Centers the introduction paragraphs */
+        p {
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Styles the interesting facts */
+        ul {
+            background-color: #343044;
+            padding: 30px 30px 30px 50px;
+            margin: 20px auto;
+            max-width: 850px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        /* Styles the borders of the pictures */
+        img {
+            width: 300px;
+            max-width: 90%;
+            height: auto;
+            margin: 10px;
+            border: 3px solid #c4ab77;
+            border-radius: 12px;
+        }
+
+        /* Centers the pictures */
+        .pictures {
+            text-align: center;
+        }
+
+        /* Styles the Start and Stop buttons to match the theme of the website */
+        button {
+            background-color: #e8d3a0;
+            color: #181823;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px 40px;
+        }
+
+        /* Changes the Start and Stop button color when hovered over */
+        button:hover {
+            background-color: #fff0cb;
+        }
+
+        /* Centers the spinning javascript section */
+        .activity {
+            text-align: center;
+        }
+
+        /* Rotates Saturn when the spinning class is added */
+        .spinning {
+            animation: spinPlanet 5s linear infinite;
+        }
+
+        /* Makes sure it knows what one complete rotation is */
+        @keyframes spinPlanet {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation bar with links to all 10 pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Sun.html">Sun</a>
+        <a href="Moon.html">Moon</a>
+        <a href="Earth.html">Earth</a>
+        <a href="Mercury.html">Mercury</a>
+        <a href="Venus.html">Venus</a>
+        <a href="Mars.html">Mars</a>
+        <a href="Jupiter.html">Jupiter</a>
+        <a href="Saturn.html">Saturn</a>
+        <a href="Uranus.html">Uranus</a>
+    </nav>
+
+    <!-- Heading and small introduction to Jupiter -->
+    <h1>Saturn - The Ringed Planet</h1>
+
+    <p>Saturn is the sixth planet from the Sun. It is famous for its beautiful rings made mostly of ice particles.</p>
+
+    <!-- List of five interesting facts about Saturn -->
+    <h2>Five Interesting Facts About Saturn</h2>
+
+    <ul>
+        <li>Saturn spins on its axis in about 10.7 hours. It takes about 29.5 Earth years to complete one orbit around the Sun.</li>
+
+        <li>Winds near Saturn's equator can reach up to 1,100 miles per hour (1,800 km/h). That is more than four times faster than the strongest hurricane winds on Earth.</li>
+
+        <li>As a gas giant made mostly of hydrogen and helium, Saturn consists of swirling gases and liquids. Any spacecraft trying to fly inside would be crushed, melted, or vaporized by extreme heat and pressure.</li>
+
+        <li>Saturn is the only planet in our solar system with an average density lower than water. It would float in a giant tub if one existed.</li>
+
+        <li>Saturn has many moons, including Titan and Enceladus. Titan is larger than the planet Mercury and has methane lakes, while Enceladus sprays water jets from a subsurface ocean.</li>
+    </ul>
+
+    <!-- Two pictures of Saturn -->
+    <h2>Pictures of Saturn</h2>
+
+    <div class="pictures">
+        <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/internal_resources/730/Saturn_and_its_rings.jpeg?w=3000&h=2143&fit=clip"
+             alt="Saturn viewed from space">
+
+        <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2023/12/STScI-01HGXC6PRGG2D1WGQE4XXXK9JX.tif?w=1755&h=986&fit=clip"
+             alt="Second image of Saturn">
+    </div>
+
+    <!-- Javascript spinning Saturn section -->
+    <h2>Make Saturn Spin</h2>
+
+    <p>Click Start to spin Saturn, then click Stop to stop the animation.</p>
+
+    <div class="activity">
+
+        <!-- Picture of Saturn that the JavaScript will rotate -->
+        <img id="spinningSaturn"
+             src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia05/pia05389/jpeg/PIA05389.jpg?w=1024&h=1024&fit=clip"
+             alt="Saturn and its rings">
+
+        <br>
+
+        <!-- Buttons to Start and Stop the animation -->
+        <button onclick="startSpinning()">
+            Start Spinning
+        </button>
+
+        <button onclick="stopSpinning()">
+            Stop Spinning
+        </button>
+
+    </div>
+
+    <script>
+        // Starts rotating the Saturn picture
+        function startSpinning() {
+
+            // CSS class that starts the animation
+            document.getElementById("spinningSaturn")
+                .classList.add("spinning");
+        }
+
+        // Stops rotating the Saturn picture
+        function stopSpinning() {
+
+            // CSS class to stop the animation
+            document.getElementById("spinningSaturn")
+                .classList.remove("spinning");
+        }
+    </script>
+
+</body>
+</html>
